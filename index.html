@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CORE365 — Fitness & Wellness Club, Khadki Pune</title>
+<meta name="description" content="CORE365 Fitness & Wellness Club, Khadki (West), Pune. Cardio, strength, Zumba, yoga, steam bath, certified trainers. Founding Member offer ₹7,999/year — first 100 members only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#09090F;
+    --bg2:#111018;
+    --glass:rgba(255,255,255,0.055);
+    --glass-hi:rgba(255,255,255,0.09);
+    --border:rgba(255,255,255,0.12);
+    --violet:#8B5CF6;
+    --pink:#FF3E85;
+    --lime:#D6FF3D;
+    --ice:#7CF5E0;
+    --text:#F5F3FB;
+    --muted:#9D97B4;
+    --r:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.5; overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--lime);color:#09090F;}
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 24px;}
+  h1,h2,h3,.disp{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-0.02em;line-height:0.98;}
+  .mono{font-family:'Space Mono',monospace;}
+  section{position:relative;}
+  .pad{padding:120px 0;}
+  @media(max-width:768px){.pad{padding:80px 0;}}
+
+  .eyebrow{
+    font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    display:inline-flex;align-items:center;gap:8px;
+    color:var(--lime); background:rgba(214,255,61,0.09); border:1px solid rgba(214,255,61,0.25);
+    padding:7px 14px; border-radius:99px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--lime);animation:pulse 1.6s ease infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+  .grad-text{
+    background:linear-gradient(100deg,var(--violet),var(--pink) 55%, var(--lime));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.2,.7,.3,1), transform .7s cubic-bezier(.2,.7,.3,1);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;font-family:'Inter';font-weight:700;font-size:14.5px;
+    padding:17px 28px;border-radius:99px;transition:transform .25s cubic-bezier(.2,.8,.3,1), box-shadow .25s ease, background .25s ease;
+    white-space:nowrap; border:1px solid transparent;
+  }
+  .btn-lime{background:var(--lime);color:#09090F;box-shadow:0 0 0 0 rgba(214,255,61,.5);}
+  .btn-lime:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 14px 34px rgba(214,255,61,.28);}
+  .btn-glass{background:var(--glass);border-color:var(--border);color:var(--text);backdrop-filter:blur(12px);}
+  .btn-glass:hover{background:var(--glass-hi);transform:translateY(-3px);}
+
+  /* ---------------- NAV ---------------- */
+  header{position:fixed;top:0;left:0;right:0;z-index:200;padding:18px 0;}
+  header .navbar{
+    max-width:1240px;margin:0 auto;padding:12px 18px 12px 24px;
+    display:flex;align-items:center;justify-content:space-between;
+    background:rgba(15,14,22,0.55); backdrop-filter:blur(18px);
+    border:1px solid var(--border); border-radius:99px;
+  }
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque';font-weight:800;font-size:19px;}
+  .logo .mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--violet),var(--pink));display:flex;align-items:center;justify-content:center;font-family:'Space Mono';font-size:11px;font-weight:700;color:#09090F;}
+  .navlinks{display:flex;gap:30px;font-size:14px;font-weight:600;}
+  .navlinks a{opacity:.75;transition:opacity .2s;}
+  .navlinks a:hover{opacity:1;color:var(--lime);}
+  .navcta{padding:11px 20px;font-size:13px;}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;}
+  .burger span{width:22px;height:2px;background:var(--text);border-radius:2px;}
+  .mobilemenu{display:none;position:fixed;inset:0;background:var(--bg);z-index:199;padding:110px 28px 40px;flex-direction:column;gap:24px;}
+  .mobilemenu.open{display:flex;}
+  .mobilemenu a{font-family:'Bricolage Grotesque';font-weight:800;font-size:30px;}
+
+  /* ---------------- HERO ---------------- */
+  .hero{min-height:100svh;display:flex;align-items:center;padding:150px 0 60px;overflow:hidden;}
+  .blobs{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;}
+  .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;}
+  .b1{width:520px;height:520px;background:var(--violet);top:-120px;left:-100px;animation:float1 16s ease-in-out infinite;}
+  .b2{width:460px;height:460px;background:var(--pink);top:100px;right:-160px;animation:float2 18s ease-in-out infinite;}
+  .b3{width:380px;height:380px;background:var(--ice);bottom:-160px;left:30%;opacity:.25;animation:float1 20s ease-in-out infinite reverse;}
+  @keyframes float1{0%,100%{transform:translate(0,0);}50%{transform:translate(40px,60px);}}
+  @keyframes float2{0%,100%{transform:translate(0,0);}50%{transform:translate(-50px,40px);}}
+  @media (prefers-reduced-motion:reduce){.blob{animation:none;}}
+
+  .spotlight{position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(500px circle at var(--mx,50%) var(--my,20%), rgba(255,255,255,0.06), transparent 60%);}
+
+  .herocontent{position:relative;z-index:2;}
+  .heroinner{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center;}
+  .kinetic{font-size:clamp(52px,7.6vw,108px);}
+  .kinetic .line{display:block;}
+  .hero .sub{max-width:460px;color:var(--muted);font-size:17.5px;margin-top:24px;}
+  .herobtns{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;}
+  .chiprow{display:flex;gap:10px;margin-top:34px;flex-wrap:wrap;}
+  .chip{
+    display:flex;align-items:center;gap:8px;background:var(--glass);border:1px solid var(--border);
+    padding:9px 14px;border-radius:99px;font-family:'Space Mono';font-size:11.5px;color:var(--muted);backdrop-filter:blur(10px);
+  }
+  .chip b{color:var(--text);}
+  .chip svg{color:var(--lime);}
+
+  /* rotating sticker */
+  .heroside{position:relative;display:flex;align-items:center;justify-content:center;min-height:420px;}
+  .stamp{position:relative;width:280px;height:280px;}
+  .stamp svg{width:100%;height:100%;animation:spin 26s linear infinite;}
+  @media (prefers-reduced-motion:reduce){.stamp svg{animation:none;}}
+  .stamp-core{
+    position:absolute;inset:0;margin:auto;width:190px;height:190px;border-radius:50%;
+    background:linear-gradient(150deg,var(--violet),var(--pink));
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    box-shadow:0 30px 70px -20px rgba(139,92,246,.6);
+  }
+  .stamp-core .amt{font-family:'Bricolage Grotesque';font-weight:800;font-size:38px;color:#09090F;line-height:1;}
+  .stamp-core .lbl{font-family:'Space Mono';font-size:9.5px;color:rgba(9,9,15,0.75);text-transform:uppercase;letter-spacing:.08em;margin-top:6px;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  .countdown-float{
+    position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);
+    display:flex;gap:8px;background:rgba(15,14,22,0.7);backdrop-filter:blur(14px);
+    border:1px solid var(--border);border-radius:16px;padding:12px 16px;
+  }
+  .countdown-float .u{text-align:center;min-width:38px;}
+  .countdown-float .n{font-family:'Space Mono';font-weight:700;font-size:18px;color:var(--lime);}
+  .countdown-float .l{font-family:'Space Mono';font-size:8px;color:var(--muted);text-transform:uppercase;}
+
+  /* ---------------- MARQUEE ---------------- */
+  .marquee{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg2);overflow:hidden;padding:18px 0;position:relative;z-index:2;}
+  .mtrack{display:flex;width:max-content;animation:scroll 30s linear infinite;}
+  .mtrack span{font-family:'Bricolage Grotesque';font-weight:800;font-size:24px;text-transform:uppercase;padding:0 22px;white-space:nowrap;display:flex;align-items:center;gap:22px;color:var(--muted);}
+  .mtrack span.fill{color:var(--text);}
+  .mtrack span.fill i{font-style:normal;color:var(--lime);}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ---------------- SECTION HEAD ---------------- */
+  .shead{max-width:640px;margin-bottom:56px;}
+  .shead h2{font-size:clamp(34px,5vw,58px);margin-top:14px;}
+  .shead p{color:var(--muted);margin-top:16px;font-size:16.5px;}
+
+  /* ---------------- BENTO ---------------- */
+  .bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:180px;gap:16px;}
+  .bcard{
+    background:var(--glass);border:1px solid var(--border);border-radius:var(--r);
+    padding:26px;display:flex;flex-direction:column;justify-content:space-between;
+    backdrop-filter:blur(10px);
+    transition:border-color .25s ease, background .25s ease;
+    transform-style:preserve-3d; will-change:transform;
+  }
+  .bcard:hover{border-color:rgba(255,255,255,0.28);background:var(--glass-hi);}
+  .bcard .icon{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;color:var(--lime);}
+  .bcard h3{font-family:'Bricolage Grotesque';font-weight:800;font-size:19px;letter-spacing:-.01em;}
+  .bcard p{font-size:13.5px;color:var(--muted);margin-top:4px;}
+  .bcard .tag{font-family:'Space Mono';font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ice);}
+  .b-w2{grid-column:span 2;}
+  .b-h2{grid-row:span 2;}
+  .b-hero{
+    background:linear-gradient(150deg, rgba(139,92,246,.35), rgba(255,62,133,.28));
+    border-color:rgba(255,255,255,.22);
+  }
+  .b-hero h3{font-size:26px;}
+  .b-hero .icon{background:rgba(9,9,15,0.35);color:var(--lime);}
+  @media(max-width:980px){
+    .bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px;}
+    .b-w2{grid-column:span 2;}
+  }
+  @media(max-width:560px){
+    .bento{grid-template-columns:1fr;}
+    .b-w2,.b-h2{grid-column:span 1;grid-row:auto;}
+    .bcard{min-height:150px;}
+  }
+
+  /* ---------------- STEPS ---------------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .step{
+    background:var(--glass);border:1px solid var(--border);border-radius:var(--r);padding:30px;
+    position:relative;
+  }
+  .step .num{
+    font-family:'Bricolage Grotesque';font-weight:800;font-size:46px;
+    background:linear-gradient(120deg,var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .step h3{font-size:21px;margin:14px 0 8px;}
+  .step p{color:var(--muted);font-size:14.5px;}
+  @media(max-width:768px){.steps{grid-template-columns:1fr;}}
+
+  /* ---------------- WHY ---------------- */
+  .whygrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .whycard{background:var(--glass);border:1px solid var(--border);border-radius:var(--r);padding:28px;display:flex;gap:16px;}
+  .whycard .icon{width:42px;height:42px;border-radius:11px;background:rgba(214,255,61,.12);color:var(--lime);display:flex;align-items:center;justify-content:center;flex:none;}
+  .whycard h4{font-size:17px;margin-bottom:6px;}
+  .whycard p{font-size:14px;color:var(--muted);}
+  @media(max-width:768px){.whygrid{grid-template-columns:1fr;}}
+
+  /* ---------------- PRICING ---------------- */
+  .pricewrap{position:relative;border-radius:28px;padding:2px;background:linear-gradient(120deg,var(--violet),var(--pink),var(--lime));}
+  .pricecard{
+    background:#0D0C14;border-radius:26px;padding:56px;
+    display:grid;grid-template-columns:1fr auto;gap:50px;align-items:center;
+  }
+  .pricecard .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(214,255,61,.1);border:1px solid rgba(214,255,61,.3);color:var(--lime);font-family:'Space Mono';font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border-radius:99px;margin-bottom:20px;}
+  .pricecard h3{font-size:clamp(28px,3.4vw,40px);margin-bottom:22px;}
+  .pricelist{display:grid;grid-template-columns:1fr 1fr;gap:11px 22px;}
+  .pricelist li{list-style:none;font-size:14px;color:var(--muted);display:flex;gap:9px;align-items:flex-start;}
+  .pricelist li svg{color:var(--lime);flex:none;margin-top:2px;}
+  .priceright{text-align:center;}
+  .priceright .old{font-family:'Space Mono';color:var(--muted);text-decoration:line-through;font-size:15px;}
+  .priceright .amt{font-family:'Bricolage Grotesque';font-weight:800;font-size:68px;line-height:1;margin:8px 0;}
+  .priceright .amt sup{font-size:26px;vertical-align:top;color:var(--lime);}
+  .priceright .per{font-family:'Space Mono';font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:24px;}
+  @media(max-width:900px){.pricecard{grid-template-columns:1fr;text-align:left;padding:32px;}.priceright{text-align:left;}.pricelist{grid-template-columns:1fr;}}
+
+  /* ---------------- LOCATION ---------------- */
+  .locgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .locpanel{background:var(--glass);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;padding:0;}
+  .locpanel.map iframe{width:100%;height:100%;min-height:440px;border:0;filter:invert(0.92) hue-rotate(180deg) saturate(0.7) contrast(0.9);}
+  .locpanel.info{padding:44px;}
+  .contactrow{display:flex;gap:16px;margin-bottom:24px;align-items:flex-start;}
+  .contactrow .icon{width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--lime);display:flex;align-items:center;justify-content:center;flex:none;}
+  .contactrow h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-family:'Space Mono';margin-bottom:6px;}
+  .contactrow p,.contactrow a{font-size:15.5px;}
+  .form{margin-top:26px;display:flex;flex-direction:column;gap:13px;}
+  .form input,.form select{
+    background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text);
+    padding:15px 16px;font-family:'Inter';font-size:14px;border-radius:12px;
+  }
+  .form input::placeholder{color:var(--muted);}
+  .form input:focus,.form select:focus{outline:2px solid var(--lime);outline-offset:1px;border-color:var(--lime);}
+  .form label{font-family:'Space Mono';font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:-6px;}
+  @media(max-width:900px){.locgrid{grid-template-columns:1fr;}.locpanel.info{padding:30px;}}
+
+  /* ---------------- FOOTER ---------------- */
+  footer{padding:56px 0 30px;border-top:1px solid var(--border);}
+  .footgrid{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
+  .footlinks{display:flex;gap:24px;font-size:13.5px;color:var(--muted);}
+  .footlinks a:hover{color:var(--lime);}
+  .footnote{font-family:'Space Mono';font-size:11px;color:var(--muted);margin-top:28px;}
+
+  .wa-float{
+    position:fixed;bottom:24px;right:24px;z-index:150;width:58px;height:58px;border-radius:50%;
+    background:linear-gradient(135deg,var(--violet),var(--pink));
+    display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(255,62,133,.4);
+    transition:transform .25s ease;
+  }
+  .wa-float:hover{transform:scale(1.1) rotate(6deg);}
+
+  @media(max-width:980px){
+    .navlinks{display:none;}
+    .navcta{display:none;}
+    .burger{display:flex;}
+    .heroinner{grid-template-columns:1fr;}
+    .heroside{margin-top:50px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="navbar wrap" style="padding-left:24px;padding-right:12px;">
+    <div class="logo"><span class="mark">3⁶⁵</span>CORE365</div>
+    <div class="navlinks">
+      <a href="#facilities">Facilities</a>
+      <a href="#works">How it works</a>
+      <a href="#offer">Pricing</a>
+      <a href="#location">Visit</a>
+    </div>
+    <a href="#offer" class="btn btn-lime navcta">Join now</a>
+    <button class="burger" id="burgerBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobilemenu" id="mobileMenu">
+  <a href="#facilities" class="mlink">Facilities</a>
+  <a href="#works" class="mlink">How it works</a>
+  <a href="#offer" class="mlink">Pricing</a>
+  <a href="#location" class="mlink">Visit</a>
+  <a href="#offer" class="btn btn-lime mlink" style="width:fit-content;margin-top:10px;">Join now</a>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="heroSection">
+  <div class="blobs"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+  <div class="spotlight" id="spotlight"></div>
+  <div class="wrap herocontent">
+    <div class="heroinner">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Khadki (West), Pune · Just opened</span>
+        <h1 class="kinetic disp" style="margin-top:20px;">
+          <span class="line">TRAIN LIKE</span>
+          <span class="line grad-text">IT'S YOUR</span>
+          <span class="line">JOB. 365.</span>
+        </h1>
+        <p class="sub">Cardio, strength, Zumba, yoga and steam recovery — one membership, certified trainers, zero excuses. Welcome to Khadki's newest fitness club.</p>
+        <div class="herobtns">
+          <a href="#offer" class="btn btn-lime">Grab founding price →</a>
+          <a href="tel:+917028336905" class="btn btn-glass">Call 70283 36905</a>
+        </div>
+        <div class="chiprow">
+          <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> <b>Aundh Road</b>, Khadki West</span>
+          <span class="chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Open daily</span>
+        </div>
+      </div>
+
+      <div class="heroside">
+        <div class="stamp">
+          <svg viewBox="0 0 200 200">
+            <defs><path id="circlePath" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0"/></defs>
+            <text font-family="Space Mono" font-size="11.5" letter-spacing="3" fill="#9D97B4">
+              <textPath href="#circlePath" startOffset="0%">FOUNDING MEMBER OFFER • FIRST 100 ONLY • CORE365 • ★ •</textPath>
+            </text>
+          </svg>
+          <div class="stamp-core">
+            <div class="amt">₹7,999</div>
+            <div class="lbl">Per year · 100 spots</div>
+          </div>
+        </div>
+        <div class="countdown-float" id="countdownFloat">
+          <div class="u"><div class="n" id="dd">--</div><div class="l">Days</div></div>
+          <div class="u"><div class="n" id="hh">--</div><div class="l">Hrs</div></div>
+          <div class="u"><div class="n" id="mm">--</div><div class="l">Min</div></div>
+          <div class="u"><div class="n" id="ss">--</div><div class="l">Sec</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee"><div class="mtrack" id="marqueeTrack"></div></div>
+
+<!-- ================= BENTO FACILITIES ================= -->
+<section class="pad" id="facilities">
+  <div class="wrap">
+    <div class="shead reveal">
+      <span class="eyebrow">What's included</span>
+      <h2>One membership. <span class="grad-text">Everything unlocked.</span></h2>
+      <p>Every founding membership carries the full club — training, recovery, and guidance. No hidden add-ons for the essentials.</p>
+    </div>
+    <div class="bento reveal" id="bentoGrid"></div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section id="works" style="padding-bottom:120px;">
+  <div class="wrap">
+    <div class="shead reveal">
+      <span class="eyebrow">Getting started</span>
+      <h2>Three steps. <span class="grad-text">Zero friction.</span></h2>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><div class="num">01</div><h3>Reserve your spot</h3><p>Call or WhatsApp to lock in founding pricing before 23rd July, first 100 only.</p></div>
+      <div class="step"><div class="num">02</div><h3>Get assessed</h3><p>A certified trainer builds your free level-wise workout and diet plan.</p></div>
+      <div class="step"><div class="num">03</div><h3>Start training</h3><p>Rotate through cardio, strength, Zumba and yoga — steam bath to recover.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY ================= -->
+<section class="pad" style="background:var(--bg2);">
+  <div class="wrap">
+    <div class="shead reveal">
+      <span class="eyebrow">Why join early</span>
+      <h2>Built for people who <span class="grad-text">actually show up.</span></h2>
+    </div>
+    <div class="whygrid reveal">
+      <div class="whycard"><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="7" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></span><div><h4>Certified trainers, not spotters</h4><p>General training, counseling and diet guidance led directly by certified trainers and the gym owners.</p></div></div>
+      <div class="whycard"><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><div><h4>Plans that match your level</h4><p>Free workout plans are level-wise — beginners and advanced lifters get different sheets.</p></div></div>
+      <div class="whycard"><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 20h12"/><path d="M8 20c0-3 2-3 2-6s-2-3-2-6"/><path d="M16 20c0-3 2-3 2-6s-2-3-2-6"/></svg></span><div><h4>Recovery is built in</h4><p>Weekly steam bath access comes standard with membership — not an upsell.</p></div></div>
+      <div class="whycard"><span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 4.9L20 8l-4 3.9.9 5.4L12 14.8l-4.9 2.5.9-5.4L4 8l5.6-1.1z"/></svg></span><div><h4>Go further, optionally</h4><p>1-on-1 personal training whenever you want extra attention — paid, your choice.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section class="pad" id="offer">
+  <div class="wrap">
+    <div class="shead reveal">
+      <span class="eyebrow"><span class="dot"></span>Valid 9–23 July · First 100 members</span>
+      <h2>The <span class="grad-text">founding</span> membership.</h2>
+    </div>
+    <div class="pricewrap reveal">
+      <div class="pricecard">
+        <div>
+          <span class="badge">🔥 Founding offer</span>
+          <h3>Everything, locked in for a year.</h3>
+          <ul class="pricelist" id="priceList"></ul>
+        </div>
+        <div class="priceright">
+          <div class="old">₹14,999</div>
+          <div class="amt"><sup>₹</sup>7,999</div>
+          <div class="per">Per year · one-time</div>
+          <a href="https://wa.me/917028336905?text=Hi%20CORE365%2C%20I%27d%20like%20to%20join%20as%20a%20Founding%20Member%20(%E2%82%B97%2C999%2Fyear%20offer)." class="btn btn-lime" style="width:100%;justify-content:center;margin-bottom:12px;">WhatsApp to join</a>
+          <a href="tel:+917028336905" class="btn btn-glass" style="width:100%;justify-content:center;">Call instead</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOCATION ================= -->
+<section class="pad" id="location" style="padding-top:0;">
+  <div class="wrap">
+    <div class="shead reveal">
+      <span class="eyebrow">Visit the club</span>
+      <h2>Come see the <span class="grad-text">floor</span> first.</h2>
+    </div>
+    <div class="locgrid reveal">
+      <div class="locpanel map">
+        <iframe loading="lazy" src="https://www.google.com/maps?q=Gurukripa+Arcade+Aundh+Road+Khadki+West+Pune+411020&output=embed" allowfullscreen></iframe>
+      </div>
+      <div class="locpanel info">
+        <div class="contactrow">
+          <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <div><h4>Address</h4><p>Office No. 02, 2nd Floor, Gurukripa Arcade, Near Shewale Dispensary, Aundh Road, Khadki (West), Pune – 411020</p></div>
+        </div>
+        <div class="contactrow">
+          <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6.3 6.3l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2.1z"/></svg></span>
+          <div><h4>Phone / WhatsApp</h4><a href="tel:+917028336905">70283 36905</a></div>
+        </div>
+        <div class="contactrow">
+          <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></span>
+          <div><h4>Instagram</h4><a href="https://www.instagram.com/core365_club/" target="_blank" rel="noopener">@core365_club</a></div>
+        </div>
+        <form class="form" id="leadForm">
+          <label for="fname">Your name</label>
+          <input id="fname" type="text" placeholder="e.g. Rohan Patil" required>
+          <label for="fphone">Phone number</label>
+          <input id="fphone" type="tel" placeholder="10-digit mobile number" required>
+          <label for="finterest">Most interested in</label>
+          <select id="finterest">
+            <option>Founding Member Offer (₹7,999/yr)</option>
+            <option>Cardio Training</option><option>Strength Training</option>
+            <option>Zumba Classes</option><option>Yoga Sessions</option><option>Personal Training</option>
+          </select>
+          <button type="submit" class="btn btn-lime" style="justify-content:center;margin-top:6px;">Send via WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footgrid">
+    <div class="logo"><span class="mark">3⁶⁵</span>CORE365</div>
+    <div class="footlinks">
+      <a href="#facilities">Facilities</a><a href="#offer">Pricing</a><a href="#location">Visit</a>
+      <a href="https://www.instagram.com/core365_club/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+  <div class="wrap footnote">CORE365 Fitness &amp; Wellness Club · Khadki (West), Pune 411020 · 70283 36905 · Founding member pricing valid 9–23 July, first 100 members only.</div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/917028336905?text=Hi%20CORE365%2C%20I%20have%20a%20question%20about%20membership." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="27" height="27" viewBox="0 0 24 24" fill="#09090F"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-1.5-.7-2.5-1.3-3.5-3-.3-.5.3-.5.7-1.6.1-.2 0-.4 0-.5-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.6 1.4 5.1L2 22l5.1-1.3c1.4.8 3.1 1.2 4.9 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.1-.4-4.5-1.2l-.3-.2-3.3.9.9-3.2-.2-.3C3.8 14.8 3.3 13.4 3.3 12c0-4.8 3.9-8.7 8.7-8.7s8.7 3.9 8.7 8.7-3.9 8.7-8.7 8.7z"/></svg>
+</a>
+
+<script>
+/* ---------- data ---------- */
+const facilities = [
+  {name:"Cardio Training", tag:"Endurance", short:"Treadmills, cycles and HIIT floor work.", big:true,
+   icon:'<path d="M3 12h4l2-7 4 14 2-7h6"/>'},
+  {name:"Strength Training", tag:"Muscle", short:"Free weights + machines, form corrected live.",
+   icon:'<path d="M4 8v8"/><path d="M2 10v4"/><path d="M20 8v8"/><path d="M22 10v4"/><path d="M6 12h12"/>'},
+  {name:"Zumba Classes", tag:"Cardio dance", short:"Group dance sessions that don't feel like cardio.",
+   icon:'<circle cx="12" cy="5" r="2"/><path d="M12 7v5l-4 6M12 12l4 6M8 11l-3 2M16 11l3 2"/>'},
+  {name:"Yoga Sessions", tag:"Mobility", short:"Breathwork + asanas for flexibility and calm.",
+   icon:'<circle cx="12" cy="6" r="2"/><path d="M6 20c1-4 3-6 6-6s5 2 6 6"/><path d="M9 14l-3-3M15 14l3-3"/>'},
+  {name:"Steam Bath", tag:"Weekly recovery", short:"One steam session a week, included.",
+   icon:'<path d="M6 20h12"/><path d="M8 20c0-3 2-3 2-6s-2-3-2-6"/><path d="M12 20c0-3 2-3 2-6s-2-3-2-6"/><path d="M16 20c0-3 2-3 2-6s-2-3-2-6"/>'},
+  {name:"General Training", tag:"Certified coaches", short:"Everyday floor guidance, included.",
+   icon:'<circle cx="12" cy="7" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/>'},
+  {name:"Free Diet Plan", tag:"Nutrition", short:"Personalised eating plan, zero extra cost.",
+   icon:'<path d="M7 3v6a3 3 0 0 0 6 0V3"/><path d="M10 9v12"/><path d="M17 3c-2 2-2 5 0 7v10"/>'},
+  {name:"Free Workout Plan", tag:"Level-wise", short:"Structured plan matched to your level.",
+   icon:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'},
+  {name:"Nutrition Counseling", tag:"Free", short:"1-on-1 guidance from trainers and owners.",
+   icon:'<path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/>'},
+  {name:"Personal Training", tag:"Optional · paid", short:"Dedicated coaching for faster results.",
+   icon:'<path d="M12 2l2.4 4.9L20 8l-4 3.9.9 5.4L12 14.8l-4.9 2.5.9-5.4L4 8l5.6-1.1z"/>'}
+];
+function iconSVG(paths,size=20){return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;}
+
+/* ---------- bento grid ---------- */
+const bento = document.getElementById('bentoGrid');
+bento.innerHTML = `<div class="bcard b-hero b-w2 reveal in">
+  <span class="icon">${iconSVG('<path d="M12 2l2.4 4.9L20 8l-4 3.9.9 5.4L12 14.8l-4.9 2.5.9-5.4L4 8l5.6-1.1z"/>',22)}</span>
+  <div><h3>Founding Member offer</h3><p style="color:rgba(245,243,251,.85);margin-top:6px;">₹7,999/year · first 100 members only · ends 23 July</p></div>
+</div>`;
+facilities.forEach((f,i)=>{
+  const el = document.createElement('div');
+  el.className = 'bcard' + (i===0 ? ' b-h2' : '');
+  el.innerHTML = `<span class="icon">${iconSVG(f.icon)}</span><div><h3>${f.name}</h3><p>${f.short}</p><span class="tag">${f.tag}</span></div>`;
+  bento.appendChild(el);
+});
+
+/* price list reuse */
+document.getElementById('priceList').innerHTML = facilities.map(f=>`<li>${iconSVG('<path d=\"M20 6L9 17l-5-5\"/>',15)}${f.name}</li>`).join('');
+
+/* marquee */
+const words = facilities.map(f=>f.name.toUpperCase());
+const mtrack = document.getElementById('marqueeTrack');
+let mh='';
+for(let r=0;r<2;r++){ words.forEach((w,i)=>{ mh += `<span class="${i%2===0?'fill':''}">${w} <i>✦</i></span>`; }); }
+mtrack.innerHTML = mh;
+
+/* countdown */
+const deadline = new Date('2026-07-23T23:59:59+05:30').getTime();
+function tick(){
+  const diff = Math.max(0, deadline - Date.now());
+  const d=Math.floor(diff/86400000), h=Math.floor((diff%86400000)/3600000), m=Math.floor((diff%3600000)/60000), s=Math.floor((diff%60000)/1000);
+  ['dd','hh','mm','ss'].forEach((id,idx)=>{ document.getElementById(id).textContent = String([d,h,m,s][idx]).padStart(2,'0'); });
+}
+tick(); setInterval(tick,1000);
+
+/* mobile menu */
+const burgerBtn = document.getElementById('burgerBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+burgerBtn.addEventListener('click', ()=> mobileMenu.classList.toggle('open'));
+document.querySelectorAll('.mlink').forEach(l=>l.addEventListener('click', ()=> mobileMenu.classList.remove('open')));
+
+/* reveal on scroll */
+const io = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); }); },{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* hero spotlight follows cursor */
+const heroSection = document.getElementById('heroSection');
+const spotlight = document.getElementById('spotlight');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduceMotion){
+  heroSection.addEventListener('mousemove', (e)=>{
+    const r = heroSection.getBoundingClientRect();
+    spotlight.style.setProperty('--mx', ((e.clientX-r.left)/r.width*100)+'%');
+    spotlight.style.setProperty('--my', ((e.clientY-r.top)/r.height*100)+'%');
+  });
+}
+
+/* bento tilt on hover */
+if(!reduceMotion){
+  document.querySelectorAll('.bcard').forEach(card=>{
+    card.addEventListener('mousemove', (e)=>{
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left)/r.width - 0.5;
+      const py = (e.clientY - r.top)/r.height - 0.5;
+      card.style.transform = `perspective(600px) rotateX(${py*-6}deg) rotateY(${px*6}deg) translateZ(4px)`;
+    });
+    card.addEventListener('mouseleave', ()=>{ card.style.transform = ''; });
+  });
+}
+
+/* lead form -> WhatsApp */
+document.getElementById('leadForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = document.getElementById('fname').value.trim();
+  const phone = document.getElementById('fphone').value.trim();
+  const interest = document.getElementById('finterest').value;
+  const msg = `Hi CORE365, I'm ${name} (${phone}). I'm interested in: ${interest}.`;
+  window.open(`https://wa.me/917028336905?text=${encodeURIComponent(msg)}`, '_blank');
+});
+</script>
+</body>
+</html>
